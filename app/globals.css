@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --limestone: #F1EDE4;
+  --olive: #39443A;
+  --charcoal: #302820;
+  --terracotta: #A66F52;
+  --natural-sand: #D6C8B2;
+  --soft-ivory: #FAF8F2;
+  --muted-sage: #899083;
+
+  --espresso: #302820;
+  --deep-walnut: #39443A;
+  --medium-walnut: #39443A;
+  --taupe: #899083;
+  --antique-gold: #D6C8B2;
+  --antique-gold-hover: #F1EDE4;
+  --champagne: #D6C8B2;
+  --ivory-white: #FAF8F2;
+  --soft-cream: #F1EDE4;
+  --warm-beige: #F1EDE4;
+  --light-sand: #D6C8B2;
+  --pure-white: #FAF8F2;
+  --hairline: rgba(48, 40, 32, 0.14);
+  --hairline-gold: rgba(166, 111, 82, 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-limestone: var(--limestone);
+  --color-olive: var(--olive);
+  --color-charcoal: var(--charcoal);
+  --color-terracotta: var(--terracotta);
+  --color-natural-sand: var(--natural-sand);
+  --color-soft-ivory: var(--soft-ivory);
+  --color-muted-sage: var(--muted-sage);
+
+  --color-espresso: var(--espresso);
+  --color-deep-walnut: var(--deep-walnut);
+  --color-medium-walnut: var(--medium-walnut);
+  --color-taupe: var(--taupe);
+  --color-antique-gold: var(--antique-gold);
+  --color-antique-gold-hover: var(--antique-gold-hover);
+  --color-champagne: var(--champagne);
+  --color-ivory-white: var(--ivory-white);
+  --color-soft-cream: var(--soft-cream);
+  --color-warm-beige: var(--warm-beige);
+  --color-light-sand: var(--light-sand);
+  --color-pure-white: var(--pure-white);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--ivory-white);
+  color: var(--espresso);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ivory-white);
+  color: var(--espresso);
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background-color: var(--espresso);
+  color: var(--antique-gold);
+}
+
+/* Editorial typography helpers */
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.eyebrow {
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Subtle architectural grid background utility */
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(31, 23, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 23, 19, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--soft-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(73, 55, 43, 0.45);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--espresso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
